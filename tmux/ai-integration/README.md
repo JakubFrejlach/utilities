@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="tmux-ai-cli-demo.gif" alt="Demo of the tmux AI CLI" width="800">
+</div>
+
 # Tmux AI CLI Integration
 
 Quick setup for launching Claude Code and Gemini CLI sessions from within tmux using keyboard shortcuts.
