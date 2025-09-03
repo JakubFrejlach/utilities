@@ -12,6 +12,20 @@ Quick setup for launching Claude Code and Gemini CLI sessions from within tmux u
 
 Make the launch scripts executable and available system-wide. Choose the method that matches your shell:
 
+**Note:** You may need to edit the launch scripts for your shell configuration:
+
+In `launch_claude_session`, edit this line:
+```bash
+core_session_command="tmux new-session -A -D -s \"${session_name}\" -c \"${initial_session_dir}\" \"zsh -c 'source ~/.zshrc; claude'\""
+```
+
+In `launch_gemini_session`, edit this line:
+```bash
+core_session_command="tmux new-session -A -D -s \"${session_name}\" -c \"${initial_session_dir}\" \"zsh -c 'source ~/.zshrc; gemini'\""
+```
+
+Change `zsh` to `bash` and `~/.zshrc` to `~/.bashrc` (or your preferred shell and rc file).
+
 #### For bash/zsh users:
 ```bash
 # Make scripts executable (if not already)
@@ -99,7 +113,14 @@ The popup will open at 80% width and 75% height, centered on your screen.
 
 ## Customization
 
+### Key Bindings and Shell
 You can modify the key bindings in `.tmux.conf` by changing:
 - `bind j` and `bind u` to your preferred keys
 - `zsh -c` to your preferred shell
 - Popup dimensions by editing the `popup_options` in the launch scripts
+
+### Launch Script Shell Configuration
+To use a different shell or rc file, edit the `core_session_command` lines in both launch scripts:
+- In `launch_claude_session` and `launch_gemini_session`
+- Change `zsh` to your preferred shell (`bash`, `fish`, etc.)
+- Change `~/.zshrc` to your shell's configuration file (`~/.bashrc`, `~/.config/fish/config.fish`, etc.)
